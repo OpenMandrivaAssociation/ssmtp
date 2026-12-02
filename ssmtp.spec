@@ -14,7 +14,7 @@ BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	rcs
-BuildRequires:	openssl-devel
+BuildRequires:	pkgconfig(openssl)
 Provides:	sendmail-command
 Requires:	common-licenses
 
