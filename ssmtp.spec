@@ -36,6 +36,8 @@ domain in the From: line with a different one.
 perl -pi -e 's|etcdir=\$\(prefix\)/etc|etcdir=\@sysconfdir\@|' Makefile.in
 # autoconf 2.13 probes the compiler with an implicit-int main(). Clang rejects that.
 sed -i 's/main(){return(0);}/int main(void){return(0);}/' configure
+# (char)NULL is the integer 0. Clang rejects storing that in a char *.
+sed -i -E 's/^(char \*.*) = \(char\)NULL;/\1 = NULL;/' ssmtp.c
 
 %build
 %serverbuild
