@@ -34,6 +34,8 @@ domain in the From: line with a different one.
 # to /usr/etc, which is no good. The --sysconfdir= switch doesn't do
 # anything either because Makefile.in is not using it => patching Makefile.in
 perl -pi -e 's|etcdir=\$\(prefix\)/etc|etcdir=\@sysconfdir\@|' Makefile.in
+# autoconf 2.13 probes the compiler with an implicit-int main(). Clang rejects that.
+sed -i 's/main(){return(0);}/int main(void){return(0);}/' configure
 
 %build
 %serverbuild
